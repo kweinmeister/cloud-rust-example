@@ -1,23 +1,41 @@
 version: 2
 updates:
-- package-ecosystem: cargo
-  directory: /
-  schedule:
-    interval: weekly
-  labels:
-  - dependencies
-  - rust
-- package-ecosystem: github-actions
-  directory: /
-  schedule:
-    interval: weekly
-  labels:
-  - dependencies
-  - github_actions
-- package-ecosystem: docker
-  directory: /
-  schedule:
-    interval: weekly
-  labels:
-  - dependencies
-  - docker
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+      - rust
+    groups:
+      cargo-dependencies:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+      - github_actions
+    groups:
+      actions:
+        patterns:
+          - "*"
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+      - docker
+    groups:
+      docker-images:
+        patterns:
+          - "*"
